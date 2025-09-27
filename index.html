@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom E-Commerce Website - Freelance Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #f3f4f6; /* Light gray background */
+      color: #1f2937; /* Dark gray text */
+    }
+    .hero-bg {
+      background: linear-gradient(135deg, #06b6d4, #0284c7); /* Teal to blue gradient */
+      background-size: cover;
+      background-position: center;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+    .smooth-scroll {
+      scroll-behavior: smooth;
+    }
+    .animate-fade-in {
+      animation: fadeIn 1s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #cart-modal {
+      transition: opacity 0.3s ease;
+    }
+    #cart-modal.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .product-card {
+      border-radius: 12px;
+      overflow: hidden;
+      background: white;
+    }
+    .btn-primary {
+      background-color: #10b981; /* Emerald green */
+      color: white;
+    }
+    .btn-primary:hover {
+      background-color: #059669; /* Darker emerald */
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="bg-white shadow-lg fixed w-full z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <h1 class="text-2xl font-bold text-emerald-600">Custom E-Commerce</h1>
+        </div>
+        <div class="flex items-center space-x-6">
+          <a href="#home" class="text-gray-700 hover:text-emerald-600"><i class="fas fa-home mr-1"></i>Home</a>
+          <a href="#products" class="text-gray-700 hover:text-emerald-600"><i class="fas fa-shopping-bag mr-1"></i>Shop</a>
+          <button id="cart-btn" class="text-gray-700 hover:text-emerald-600 relative">
+            <i class="fas fa-shopping-cart mr-1"></i>Cart
+            <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5 hidden">0</span>
+          </button>
+          <a href="#contact" class="text-gray-700 hover:text-emerald-600"><i class="fas fa-envelope mr-1"></i>Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-bg text-white py-32 relative overflow-hidden">
+    <div class="absolute inset-0 bg-black opacity-20"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 animate-fade-in">
+      <h2 class="text-5xl md:text-6xl font-bold mb-6">Welcome to Your Online Store</h2>
+      <p class="text-xl md:text-2xl mb-8">Discover premium electronics built by a skilled freelance developer.</p>
+      <a href="#products" class="btn-primary px-8 py-4 rounded-full font-semibold shadow-md">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="py-20 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-center mb-12 animate-fade-in">Featured Products</h2>
+      <div class="flex justify-center mb-8">
+        <input type="text" id="search-input" class="w-full max-w-md p-3 border rounded-full focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Search products...">
+      </div>
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Product 1: iPhone 14 -->
+        <div class="product-card shadow-md card-hover transition-transform duration-300">
+          <img src="iphone.jpg" alt="iPhone 14" class="w-full h-48 object-cover">
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-semibold mb-2">iPhone 14</h3>
+            <p class="text-gray-600 mb-2">$799.99</p>
+            <p class="text-gray-500 mb-4">High-performance smartphone with advanced camera and A16 Bionic chip.</p>
+            <button class="add-to-cart btn-primary px-4 py-2 rounded-full w-full" data-name="iPhone 14" data-price="799.99"><i class="fas fa-cart-plus mr-2"></i>Add to Cart</button>
+          </div>
+        </div>
+        <!-- Product 2: MacBook Pro -->
+        <div class="product-card shadow-md card-hover transition-transform duration-300">
+          <img src="laptop.png" alt="MacBook Pro" class="w-full h-48 object-cover">
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-semibold mb-2">MacBook Pro</h3>
+            <p class="text-gray-600 mb-2">$1299.99</p>
+            <p class="text-gray-500 mb-4">Powerful laptop for professionals with M2 Pro chip.</p>
+            <button class="add-to-cart btn-primary px-4 py-2 rounded-full w-full" data-name="MacBook Pro" data-price="1299.99"><i class="fas fa-cart-plus mr-2"></i>Add to Cart</button>
+          </div>
+        </div>
+        <!-- Product 3: AirPods Pro -->
+        <div class="product-card shadow-md card-hover transition-transform duration-300">
+          <img src="airpodsd.png" alt="AirPods Pro" class="w-full h-48 object-cover">
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-semibold mb-2">AirPods Pro</h3>
+            <p class="text-gray-600 mb-2">$249.99</p>
+            <p class="text-gray-500 mb-4">Noise-cancelling headphones with long battery and H2 chip.</p>
+            <button class="add-to-cart btn-primary px-4 py-2 rounded-full w-full" data-name="AirPods Pro" data-price="249.99"><i class="fas fa-cart-plus mr-2"></i>Add to Cart</button>
+          </div>
+        </div>
+        <!-- Product 4: Apple Watch -->
+        <div class="product-card shadow-md card-hover transition-transform duration-300">
+          <img src="watch.png" alt="Apple Watch" class="w-full h-48 object-cover">
+          <div class="p-6 text-center">
+            <h3 class="text-xl font-semibold mb-2">Apple Watch</h3>
+            <p class="text-gray-600 mb-2">$399.99</p>
+            <p class="text-gray-500 mb-4">Fitness tracking and notifications on your wrist with S9 chip.</p>
+            <button class="add-to-cart btn-primary px-4 py-2 rounded-full w-full" data-name="Apple Watch" data-price="399.99"><i class="fas fa-cart-plus mr-2"></i>Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-center mb-12 animate-fade-in">What Our Customers Say</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-gray-50 rounded-xl p-6 shadow-md animate-fade-in" style="animation-delay: 0.2s;">
+          <p class="text-gray-600 mb-4">"Amazing quality and fast delivery!"</p>
+          <p class="font-semibold">- John D.</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 shadow-md animate-fade-in" style="animation-delay: 0.4s;">
+          <p class="text-gray-600 mb-4">"Great service, highly recommend!"</p>
+          <p class="font-semibold">- Sarah K.</p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 shadow-md animate-fade-in" style="animation-delay: 0.6s;">
+          <p class="text-gray-600 mb-4">"Best e-commerce site I've used!"</p>
+          <p class="font-semibold">- Mike R.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold text-center mb-12 animate-fade-in">Contact Us</h2>
+      <div class="max-w-lg mx-auto bg-white rounded-xl p-6 shadow-md">
+        <div id="contact-form" class="space-y-6">
+          <div>
+            <label for="name" class="block text-gray-700 font-semibold">Name</label>
+            <input type="text" id="name" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Your Name">
+          </div>
+          <div>
+            <label for="email" class="block text-gray-700 font-semibold">Email</label>
+            <input type="email" id="email" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" placeholder="Your Email">
+          </div>
+          <div>
+            <label for="message" class="block text-gray-700 font-semibold">Message</label>
+            <textarea id="message" class="w-full p-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500" rows="5" placeholder="Tell us about your needs"></textarea>
+          </div>
+          <button id="submit-btn" class="btn-primary px-6 py-3 rounded-full w-full font-semibold"><i class="fas fa-paper-plane mr-2"></i>Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-30 hidden">
+    <div class="bg-white rounded-xl p-6 max-w-md w-full mx-4 relative">
+      <button id="close-cart" class="absolute top-2 right-2 text-gray-600 hover:text-gray-800"><i class="fas fa-times text-xl"></i></button>
+      <h2 class="text-2xl font-bold mb-6 text-gray-800">Shopping Cart</h2>
+      <ul id="cart-list" class="space-y-4 mb-6"></ul>
+      <p id="cart-total" class="text-xl font-semibold mb-4 text-gray-800">Total: $0.00</p>
+      <button id="clear-cart" class="bg-red-500 text-white px-4 py-2 rounded-full hover:bg-red-600 w-full"><i class="fas fa-trash mr-2"></i>Clear Cart</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <p class="mb-4">&copy; 2025 Custom E-Commerce. All rights reserved.</p>
+      <div class="space-x-4">
+        <a href="#" class="hover:text-emerald-400"><i class="fab fa-twitter"></i></a>
+        <a href="#" class="hover:text-emerald-400"><i class="fab fa-linkedin"></i></a>
+        <a href="#" class="hover:text-emerald-400"><i class="fab fa-github"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // Cart functionality
+    let cart = [];
+    const cartList = document.getElementById('cart-list');
+    const cartTotal = document.getElementById('cart-total');
+    const cartCount = document.getElementById('cart-count');
+    const clearCartBtn = document.getElementById('clear-cart');
+    const cartModal = document.getElementById('cart-modal');
+    const cartBtn = document.getElementById('cart-btn');
+    const closeCart = document.getElementById('close-cart');
+
+    function updateCart() {
+      cartList.innerHTML = '';
+      let total = 0;
+      let count = 0;
+      cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        count += item.quantity;
+        const li = document.createElement('li');
+        li.className = 'flex justify-between items-center border-b pb-2';
+        li.innerHTML = `
+          <span>${item.name} (x${item.quantity}) - $${(item.price * item.quantity).toFixed(2)}</span>
+          <button class="remove-item text-red-600 hover:text-red-800" data-index="${index}"><i class="fas fa-minus-circle"></i></button>
+        `;
+        cartList.appendChild(li);
+      });
+      cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+      cartCount.textContent = count;
+      cartCount.classList.toggle('hidden', count === 0);
+      document.querySelectorAll('.remove-item').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const index = parseInt(this.getAttribute('data-index'));
+          cart.splice(index, 1);
+          updateCart();
+        });
+      });
+    }
+
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', function() {
+        const name = this.getAttribute('data-name');
+        const price = parseFloat(this.getAttribute('data-price'));
+        const existingItem = cart.find(item => item.name === name);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({ name, price, quantity: 1 });
+        }
+        updateCart();
+        alert(`${name} added to cart!`);
+      });
+    });
+
+    clearCartBtn.addEventListener('click', function() {
+      cart = [];
+      updateCart();
+      alert('Cart cleared!');
+    });
+
+    cartBtn.addEventListener('click', () => cartModal.classList.remove('hidden'));
+    closeCart.addEventListener('click', () => cartModal.classList.add('hidden'));
+    cartModal.addEventListener('click', (e) => {
+      if (e.target === cartModal) cartModal.classList.add('hidden');
+    });
+
+    // Search functionality
+    const searchInput = document.getElementById('search-input');
+    const productsGrid = document.getElementById('products-grid');
+    const products = Array.from(productsGrid.children);
+
+    searchInput.addEventListener('input', function() {
+      const query = this.value.toLowerCase();
+      products.forEach(product => {
+        const name = product.querySelector('h3').textContent.toLowerCase();
+        product.style.display = name.includes(query) ? '' : 'none';
+      });
+    });
+
+    // Contact form
+    document.getElementById('submit-btn').addEventListener('click', function() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      if (name && email && message) {
+        alert('Thank you for your message! I will get back to you soon.');
+        document.getElementById('name').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('message').value = '';
+      } else {
+        alert('Please fill out all fields.');
+      }
+    });
+  </script>
+</body>
+</html>
